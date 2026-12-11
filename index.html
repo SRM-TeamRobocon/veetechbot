@@ -327,6 +327,12 @@
   }
   .next-bar a:hover { color:var(--amber); }
 
+  /* ── EVA: PCB gallery (shows full board composites, no cropping) ── */
+  .gallery.pcbs { grid-template-columns:repeat(2,1fr); align-items:start; }
+  .gallery.pcbs .g-cell { aspect-ratio:auto; background:#fff; }
+  .gallery.pcbs .g-cell img { height:auto; }
+  .gallery.pcbs .g-label { position:static; }
+
   /* ── LIGHTBOX ── */
   .lightbox {
     display:none; position:fixed; inset:0; background:rgba(0,0,0,.93);
@@ -374,7 +380,7 @@
     .sim-item summary .sim-tag { display:none; }
     .sim-body { padding:0 18px 18px; }
   }
-  @media (max-width:560px) { .gallery { grid-template-columns:1fr; } }
+  @media (max-width:560px) { .gallery, .gallery.pcbs { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -486,6 +492,16 @@
             <div class="tile-cat">PCB Design · DD Robocon 2026</div>
             <div class="tile-title">Actuator + Interface Board</div>
             <div class="tile-line">4-layer modular board · first-try bring-up · AIR 5</div>
+          </div>
+        </a>
+
+        <a class="tile" href="#eva">
+          <img src="media/EVA/EVA_CAD.jpeg" alt="EVA Humanoid Robot">
+          <div class="tile-arrow">View →</div>
+          <div class="tile-info">
+            <div class="tile-cat">Humanoid Robotics · EVA 3.0</div>
+            <div class="tile-title">EVA</div>
+            <div class="tile-line">Custom PCBs · BLDC arm control · animatronic face</div>
           </div>
         </a>
 
@@ -776,7 +792,55 @@
       </div>
     </div>
 
-    <div class="next-bar"><a href="#robocon">← Previous: DD Robocon 2025</a><a href="#work">All Projects →</a></div>
+    <div class="next-bar"><a href="#robocon">← Previous: DD Robocon 2025</a><a href="#eva">Next: EVA →</a></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ DETAIL: EVA ═══════════════════════ -->
+<div class="view detail" id="p-eva">
+  <div class="container">
+    <a href="#work" class="back-link">← All Projects</a>
+    <div class="detail-head">
+      <div class="detail-cat">// Humanoid Robotics · EVA 3.0</div>
+      <h2 class="detail-title">EVA</h2>
+      <div class="detail-sub">Humanoid Robot · Animatronic Face &amp; Robotic Arms</div>
+      <p class="detail-summary">EVA is a humanoid robot with an expressive animatronic face, articulated robotic arms and a mobile base. I worked on its electronics and motion — the custom PCBs, BLDC pancake-motor control for the robotic arm, and the animatronics of the face.</p>
+    </div>
+
+    <div class="gallery">
+      <div class="g-cell wide"><video src="media/EVA/EVA_saying_Hello.mp4" controls playsinline preload="metadata"></video><div class="g-label">EVA Saying Hello</div></div>
+      <div class="g-cell"><img src="media/EVA/EVA_CAD.jpeg" alt="EVA CAD render" onclick="openLightbox(this.src)"><div class="g-label">CAD · Render</div></div>
+      <div class="g-cell"><img src="media/EVA/EVA_Fully_Assembled.png" alt="EVA fully assembled" style="object-position:center top" onclick="openLightbox(this.src)"><div class="g-label">Fully Assembled</div></div>
+      <div class="g-cell"><video src="media/EVA/EVA_Face_animetronics.mp4" controls playsinline preload="metadata"></video><div class="g-label">Face Animatronics</div></div>
+      <div class="g-cell"><video src="media/EVA/EVA_Robotic_Arm_Testinfg.mp4" controls playsinline preload="metadata"></video><div class="g-label">Robotic Arm Testing</div></div>
+    </div>
+
+    <div class="section-sub-title">// Custom PCBs</div>
+    <div class="gallery pcbs">
+      <div class="g-cell"><img src="media/EVA/EVA_PCB1.png" alt="EVA PCB 1 — layout, 3D render and assembled board" onclick="openLightbox(this.src)"><div class="g-label">PCB 1 · Layout · 3D · Assembled</div></div>
+      <div class="g-cell"><img src="media/EVA/EVA_PCB2.png" alt="EVA PCB 2 — layout, 3D render and assembled board" onclick="openLightbox(this.src)"><div class="g-label">PCB 2 · Layout · 3D · Assembled</div></div>
+    </div>
+
+    <div class="detail-cols">
+      <div>
+        <div class="section-sub-title">// My Role — Electronics &amp; Motion Control</div>
+        <ul class="role-list">
+          <li>Designed the <strong>custom PCBs in Altium</strong> — Teensy 4.1 based boards with Ethernet, CAN, multi-channel motor-driver stages, PWM driver and on-board power regulation</li>
+          <li>Ran the <strong>BLDC pancake motors</strong> that drive the robotic arm</li>
+          <li>Built the <strong>animatronics of the face</strong> — eye and mouth movement for expressive interaction</li>
+        </ul>
+      </div>
+      <div>
+        <div class="section-sub-title">// Stack</div>
+        <div class="tags">
+          <span class="ptag">Teensy 4.1</span><span class="ptag">BLDC Pancake Motors</span><span class="ptag">Altium</span>
+          <span class="ptag">Custom PCB</span><span class="ptag">CAN</span><span class="ptag">PCA9685</span>
+          <span class="ptag">Animatronics</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="next-bar"><a href="#pcb">← Previous: Actuator Board</a><a href="#work">All Projects →</a></div>
   </div>
 </div>
 
@@ -809,8 +873,8 @@
   }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
-  /* Router: #ugv / #eyrc / #robocon / #pcb open a project; anything else shows home */
-  const PROJECTS = ['ugv', 'eyrc', 'robocon', 'pcb'];
+  /* Router: #ugv / #eyrc / #robocon / #pcb / #eva open a project; anything else shows home */
+  const PROJECTS = ['ugv', 'eyrc', 'robocon', 'pcb', 'eva'];
 
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
